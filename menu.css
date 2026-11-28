@@ -88,3 +88,23 @@
   .row .nm { font-size: 21px; }
   .row .nm .si { display: block; margin: 4px 0 0; }
 }
+
+/* Phone pass */
+@media (max-width: 760px) {
+  .menu-hero { height: 52svh; min-height: 360px; }
+  .cat-bar { top: 60px; }
+  .cat-track { padding: 10px 14px; gap: 4px; }
+  .cat-track a { padding: 14px 14px; font-size: 12px; }
+  .menu-part, .menu-sec { scroll-margin-top: 124px; }
+  .menu-body { padding: 36px 18px 32px; }
+  .menu-note { font-size: 13.5px; }
+  .menu-sec { padding-top: 44px; }
+  .menu-sec.feature { padding: 40px 18px 26px; margin-left: -4px; margin-right: -4px; }
+  .items li { padding: 12px 0 14px; }
+  .row { gap: 8px; }
+  .row .pr { font-size: 14px; }
+  .items p { font-size: 14.5px; }
+  .sec-foot { font-size: 14px; }
+  .spirits td:first-child { font-size: 19px; }
+  .spirits td:nth-child(n+2) { width: 64px; font-size: 14px; }
+}

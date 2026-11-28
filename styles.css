@@ -499,3 +499,96 @@ body.evening .sun-dot { background: #FFD27A; box-shadow: 0 0 10px 2px rgba(255, 
 
 .note-link { display: inline-block; margin-top: 22px; font: italic 400 22px/1.3 var(--display); color: var(--sea); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 .note-link:hover { color: var(--ink); }
+
+/* =========================================================
+   PHONE PASS: bigger tap targets, readable text, no sideways scroll
+   ========================================================= */
+html, body { overflow-x: clip; }
+
+@media (max-width: 760px) {
+  body { font-size: 15px; line-height: 1.6; }
+  .label, .greet, .poster-pre, .poster-date { font-size: 12.5px; }
+
+  /* Header: fixed 60px tall, menu icon gets a full 44px hit area */
+  .site-header, .site-header.solid { padding: 0 14px; height: 60px; }
+  .brand-mark, .site-header.solid .brand-mark { width: 44px; height: 44px; }
+  .menu-btn { width: 44px; height: 44px; margin-left: -9px; }
+  .menu-btn span { left: 9px; width: 26px; }
+  .menu-btn span:nth-child(1) { top: 15px; }
+  .menu-btn span:nth-child(2) { top: 21px; }
+  .menu-btn span:nth-child(3) { top: 27px; }
+  .btn-header { padding: 0 14px; min-height: 40px; display: inline-flex; align-items: center; font-size: 12px; }
+
+  /* Buttons and links big enough for a thumb */
+  .btn { min-height: 46px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; }
+  .btn-row { flex-direction: column; align-items: stretch; }
+  .catch-text .btn, .event-text > .btn, .visit-text .btn { width: 100%; }
+  .note-link { padding: 8px 0 4px; }
+  .footer .big a, .ig { display: inline-flex; align-items: center; min-height: 44px; }
+  .strip-next { width: 44px; height: 44px; right: 14px; }
+
+  /* Hero */
+  .hero { min-height: 520px; }
+  .hero-copy { gap: 14px; }
+  .hero-sub { font-size: 20px; }
+  .sun-line { font-size: 11.5px; padding: 8px 12px; max-width: 100%; text-align: left; }
+
+  /* Tighter section spacing so there's less empty scrolling */
+  .welcome { padding: 64px 20px 56px; }
+  .two-col { margin-top: 44px; gap: 32px; }
+  .history { padding: 64px 20px 32px; gap: 18px; }
+  .pair { padding: 0 20px 56px; gap: 36px; }
+  .catch { padding: 64px 20px; gap: 32px; }
+  .coast { padding: 64px 20px 24px; gap: 24px; }
+  .coast-art { min-height: 200px; }
+  .events { padding: 64px 20px 0; }
+  .event-row { margin-top: 44px; gap: 28px; }
+  .book { padding: 72px 14px 32px; }
+  .visit { padding: 48px 20px 24px; gap: 28px; }
+  .banner { height: 380px; }
+  .full { height: 300px; margin: 0 14px; }
+  .sail-lane { height: 150px; }
+  .strip figure { flex-basis: 72vw; }
+
+  /* Dish list: Sinhala name sits under the English name instead of squeezing beside it */
+  .dishes li { grid-template-columns: 28px 1fr; column-gap: 10px; padding: 14px 0; }
+  .dishes li::before { grid-row: span 3; }
+  .dishes .dish { grid-column: 2; grid-row: 1; }
+  .dishes .si { grid-column: 2; grid-row: 2; text-align: left; font-size: 14px; margin-top: 2px; }
+  .dishes .desc { grid-column: 2; grid-row: 3; }
+
+  /* Booking form: one field per row, 16px text so iPhones don't zoom in on tap */
+  .book-copy { padding: 64px 18px 36px; }
+  .book-form { grid-template-columns: 1fr; gap: 14px; }
+  .book-form label { font-size: 12px; }
+  .book-form input, .book-form select { height: 48px; font-size: 16px; }
+  .book-form button { height: 50px; }
+  .book-lead { font-size: 18px; text-align: center; }
+  .book-fine { text-align: center; }
+
+  /* Map a bit taller on a narrow screen */
+  .visit-map { aspect-ratio: 1 / 1; }
+  .visit-net { width: 120px; right: 0; }
+
+  /* Footer */
+  .footer { padding: 64px 20px 24px; }
+  .footer-mark { width: 80px; height: 80px; margin-bottom: 36px; }
+  .footer .label { margin: 36px 0 12px; }
+  .footer .big { font-size: 21px; }
+  .footer-sign { margin-top: 40px; font-size: 21px; }
+
+  /* Menu overlay: scrolls on short phones, links spaced for thumbs */
+  .overlay { justify-content: flex-start; padding: 96px 20px 40px; overflow-y: auto; }
+  .overlay li a { font-size: 38px; padding: 6px 0; }
+  .overlay-foot { text-align: center; font-size: 13px; }
+
+  /* Lighter scroll effects on phones: no blur, shorter travel */
+  .reveal { filter: none; transform: translateY(18px); transition-duration: .8s; }
+  .hero-copy > * { filter: none; }
+}
+
+@media (max-width: 360px) {
+  h1 { font-size: 46px; }
+  h2 { font-size: 36px; }
+  .btn-header { padding: 0 10px; font-size: 11px; }
+}
