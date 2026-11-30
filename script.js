@@ -66,3 +66,13 @@ const io = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
 }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Draft review note: hide on tap, stay hidden for this visit
+const draftNote = document.getElementById('draftNote');
+if (draftNote) {
+  try { if (sessionStorage.getItem('lvbDraftNote') === 'hidden') draftNote.classList.add('hide'); } catch (e) {}
+  document.getElementById('draftClose').addEventListener('click', () => {
+    draftNote.classList.add('hide');
+    try { sessionStorage.setItem('lvbDraftNote', 'hidden'); } catch (e) {}
+  });
+}

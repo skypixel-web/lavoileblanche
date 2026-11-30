@@ -32,8 +32,8 @@
 .menu-part::after {
   content: ""; display: block; width: 64px; height: 64px; margin: 18px auto 0;
   background: var(--sky);
-  -webkit-mask: url(assets/lvb-mark-white.png) center / contain no-repeat;
-          mask: url(assets/lvb-mark-white.png) center / contain no-repeat;
+  -webkit-mask: url(assets/lvb-mark-white.webp) center / contain no-repeat;
+          mask: url(assets/lvb-mark-white.webp) center / contain no-repeat;
 }
 
 .menu-sec { position: relative; padding: clamp(46px, 6vw, 76px) 0 10px; scroll-margin-top: 120px; }

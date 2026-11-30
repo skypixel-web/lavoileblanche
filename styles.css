@@ -91,8 +91,8 @@ h3 { font-size: clamp(32px, 3.6vw, 50px); }
 .brand-mark {
   display: block; width: 56px; height: 56px;
   background: currentColor;
-  -webkit-mask: url(assets/lvb-mark-white.png) center / contain no-repeat;
-          mask: url(assets/lvb-mark-white.png) center / contain no-repeat;
+  -webkit-mask: url(assets/lvb-mark-white.webp) center / contain no-repeat;
+          mask: url(assets/lvb-mark-white.webp) center / contain no-repeat;
   transition: width .4s var(--ease), height .4s var(--ease), background .4s;
 }
 .site-header.solid .brand-mark { width: 46px; height: 46px; background: var(--sky); }
@@ -253,8 +253,8 @@ h3 { font-size: clamp(32px, 3.6vw, 50px); }
 }
 .book-badge img {
   background: var(--sky);
-  -webkit-mask: url(assets/lvb-mark-white.png) center / contain no-repeat;
-          mask: url(assets/lvb-mark-white.png) center / contain no-repeat;
+  -webkit-mask: url(assets/lvb-mark-white.webp) center / contain no-repeat;
+          mask: url(assets/lvb-mark-white.webp) center / contain no-repeat;
 }
 .book-card { overflow: visible; }
 .book-card > img, .book-card > .banner-shade { border-radius: var(--radius); }
@@ -312,9 +312,9 @@ h3 { font-size: clamp(32px, 3.6vw, 50px); }
   -webkit-mask: var(--src) center / contain no-repeat;
           mask: var(--src) center / contain no-repeat;
 }
-.art-net      { --src: url(assets/art/net.png);      aspect-ratio: 722 / 607; }
-.art-swallows { --src: url(assets/art/swallows.png); aspect-ratio: 899 / 826; }
-.art-fish     { --src: url(assets/art/fish.png);     aspect-ratio: 857 / 926; }
+.art-net      { --src: url(assets/art/net.webp);      aspect-ratio: 722 / 607; }
+.art-swallows { --src: url(assets/art/swallows.webp); aspect-ratio: 899 / 826; }
+.art-fish     { --src: url(assets/art/fish.webp);     aspect-ratio: 857 / 926; }
 .parallax { will-change: transform; }
 
 /* Hero */
@@ -591,3 +591,21 @@ html, body { overflow-x: clip; }
   h2 { font-size: 36px; }
   .btn-header { padding: 0 10px; font-size: 11px; }
 }
+
+/* Draft review note (remove before launch) */
+.draft-note {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 60;
+  display: flex; align-items: center; gap: 10px;
+  width: max-content; max-width: calc(100% - 28px);
+  padding: 8px 8px 8px 16px; border-radius: 12px;
+  background: var(--ink); color: var(--cream);
+  font: 500 13px/1.4 var(--body); letter-spacing: .01em;
+  box-shadow: 0 6px 24px rgba(20, 30, 36, .25);
+}
+.draft-note strong { font-weight: 700; }
+.draft-note button {
+  flex: none; width: 36px; height: 36px; border: 0; border-radius: 8px; cursor: pointer;
+  background: rgba(240, 238, 225, .12); color: var(--cream); font-size: 20px; line-height: 1;
+}
+.draft-note.hide { display: none; }
+@media (max-width: 760px) { .draft-note { bottom: 12px; font-size: 12.5px; } }
