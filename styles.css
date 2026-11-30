@@ -550,12 +550,11 @@ html, body { overflow-x: clip; }
   .sail-lane { height: 150px; }
   .strip figure { flex-basis: 72vw; }
 
-  /* Dish list: Sinhala name sits under the English name instead of squeezing beside it */
+  /* Dish list: number, then name and description stacked */
   .dishes li { grid-template-columns: 28px 1fr; column-gap: 10px; padding: 14px 0; }
-  .dishes li::before { grid-row: span 3; }
+  .dishes li::before { grid-row: span 2; }
   .dishes .dish { grid-column: 2; grid-row: 1; }
-  .dishes .si { grid-column: 2; grid-row: 2; text-align: left; font-size: 14px; margin-top: 2px; }
-  .dishes .desc { grid-column: 2; grid-row: 3; }
+  .dishes .desc { grid-column: 2; grid-row: 2; }
 
   /* Booking form: one field per row, 16px text so iPhones don't zoom in on tap */
   .book-copy { padding: 64px 18px 36px; }
